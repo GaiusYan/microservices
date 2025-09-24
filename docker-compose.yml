@@ -13,6 +13,35 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  product:
+    image: postgres:16
+    container_name: postgres_container
+    environment:
+      POSTGRES_DB: product
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    ports:
+      - "5432:5432"
+    networks:
+      - network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  notification:
+    image: postgres:16
+    container_name: postgres_container
+    environment:
+      POSTGRES_DB: notification
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    ports:
+      - "5432:5432"
+    networks:
+      - network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
   pgadmin:
     image: dpage/pgadmin4
     container_name: pgadmin_container

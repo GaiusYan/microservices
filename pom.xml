@@ -9,6 +9,8 @@
   <url>http://maven.apache.org</url>
   <modules>
     <module>user</module>
+      <module>product</module>
+    <module>notification</module>
   </modules>
 
   <properties>
