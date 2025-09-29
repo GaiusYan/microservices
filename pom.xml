@@ -12,6 +12,7 @@
       <module>product</module>
     <module>notification</module>
     <module>eureka-server</module>
+    <module>kafkaExample</module>
   </modules>
 
   <properties>
