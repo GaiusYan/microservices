@@ -11,11 +11,13 @@
     <module>user</module>
       <module>product</module>
     <module>notification</module>
+    <module>eureka-server</module>
   </modules>
 
   <properties>
     <spring.boot.maven.plugin.version>3.5.6</spring.boot.maven.plugin.version>
     <spring.boot.dependecies.version>3.5.6</spring.boot.dependecies.version>
+    <spring-cloud.version>2025.0.0</spring-cloud.version>
   </properties>
 
   <dependencyManagement>
@@ -27,8 +29,14 @@
         <scope>import</scope>
         <type>pom</type>
       </dependency>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${spring-cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
     </dependencies>
-
   </dependencyManagement>
 
   <dependencies>

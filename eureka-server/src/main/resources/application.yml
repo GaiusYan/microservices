@@ -1,0 +1,9 @@
+server:
+  port: 8761
+euraka:
+  client:
+    fetch-registry: false
+    register-with-eureka: false
+spring:
+  application:
+    name: eureaka-server

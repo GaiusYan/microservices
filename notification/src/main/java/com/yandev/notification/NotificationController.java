@@ -11,11 +11,11 @@ import org.springframework.web.bind.annotation.*;
 public class NotificationController {
 
     private final NotificationService notificationService;
-
+    
     @GetMapping(path = "/{userId}")
     public NotificationResponse isUserNotification(@PathVariable("userId") Long userId){
         boolean isNotificationUser =  this.notificationService.isNotificationUser(userId);
-        log.info("user created succefully : " + userId);
+        log.info("user created succefully : {}", userId);
         return new NotificationResponse(isNotificationUser);
     }
 }

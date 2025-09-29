@@ -19,7 +19,6 @@ spring:
         ddl-auto: update
 
 
-
 DB_USERNAME: 'myuser'
 DB_PASSWORD: 'mypassword'
 DB_URL: 'jdbc:postgresql://localhost:5432/notification'
