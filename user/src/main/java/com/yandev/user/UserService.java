@@ -17,21 +17,10 @@ import java.time.LocalDate;
 
 public class UserService {
     private final UserRepository userRepository;
-    @LoadBalanced
-    private final DiscoveryClient discoveryClient;
-    private final RestClient restClient;
-    private final RestTemplate restTemplate;
 
-    public UserService(UserRepository userRepository, DiscoveryClient discoveryClient,  RestClient.Builder restClientBuilder, RestTemplate restTemplate) {
+    public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
-        this.discoveryClient = discoveryClient;
-        this.restClient = restClientBuilder.build();
-        this.restTemplate = restTemplate;
     }
-
-    @Value("{app.notification.name}")
-    private String appNotificationName;
-    private static final String APP_NOTIFICATION_NAME ="notification";
 
     public void registerUser(UserRegistrationRequest userRegistrationRequest) {
         User user = User.builder()
@@ -42,17 +31,5 @@ public class UserService {
                 .build();
         this.userRepository.saveAndFlush(user);
 
-        var instances = discoveryClient.getInstances(APP_NOTIFICATION_NAME);
-        ServiceInstance serviceInstance = instances.get(0);
-
-
-        NotificationResponse notificationResponse = restTemplate
-                        .getForObject(
-                                 "http://NOTIFICATION/api/v1/user-notification/" + user.getId(),
-                                NotificationResponse.class,
-                                user.getId());
-
-        if (notificationResponse.isNotificationUser())
-            throw new IllegalStateException("attention");
     }
 }
