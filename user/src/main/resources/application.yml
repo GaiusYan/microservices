@@ -5,7 +5,8 @@ server:
 spring:
   application:
     name: user
-
+  kafka:
+    bootstrap-servers: localhost:9092
   datasource:
     username: '${DB_USERNAME}'
     url: '${DB_URL}'
